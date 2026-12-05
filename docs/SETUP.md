@@ -37,7 +37,7 @@ The provider in `src/backend/services/ai/openai.provider.ts` speaks the OpenAI c
 
 `AI_API_KEY` is whichever vendor's key. Google retires model names for new accounts (`gemini-2.5-flash` returned 404 for a key created in 2026); if generation fails with `[ai/openai] provider returned an error 404`, list what your key can use with `curl -H "x-goog-api-key: $AI_API_KEY" https://generativelanguage.googleapis.com/v1beta/models` and set `AI_MODEL` to a current `*-flash` model. If the free-tier budget is a concern for the usability tests, Gemini's free quota is usually the more generous of the two.
 
-Then apply the database schema: open Supabase → SQL Editor → paste `supabase/migrations/0001_initial_schema.sql` → Run, then do the same for `supabase/migrations/0002_harden_rls_and_constraints.sql`. **Run them in order** — 0002 closes gaps that 0001 recreates, so applying 0001 on its own afterwards undoes them. (Or use the Supabase CLI — see `supabase/README.md`.)
+Then apply the database schema: open Supabase → SQL Editor → paste `supabase/migrations/0001_initial_schema.sql` → Run, then do the same for `0002_harden_rls_and_constraints.sql`, `0003_true_false_questions.sql` and `0004_extraction_rate_limit.sql`. **Run them in order** — 0002 closes gaps that 0001 recreates, so applying 0001 on its own afterwards undoes them. (Or use the Supabase CLI — see `supabase/README.md`.)
 
 In Supabase → Authentication → Providers, make sure **Email** is enabled. For quick local testing you may disable "Confirm email"; re-enable it before the usability tests.
 
